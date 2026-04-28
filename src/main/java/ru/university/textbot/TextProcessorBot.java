@@ -32,37 +32,38 @@ public class TextProcessorBot extends TelegramLongPollingBot {
             String response;
 
             if (messageText.equals("/start")) {
-                response = "Привет, " + userName + "! Я удаляю гласные буквы из текста.\n\n" +
-                        "Отправь мне любое сообщение, и я удалю из него все гласные буквы.\n\n" +
-                        "Команды:\n" +
+                response = "👋 Привет, " + userName + "! Я удаляю гласные буквы из текста.\n\n" +
+                        "📝 Отправь мне любое сообщение, и я удалю из него все гласные буквы.\n\n" +
+                        "🔧 Команды:\n" +
                         "/help - показать справку\n" +
                         "/about - информация о боте";
             }
             else if (messageText.equals("/help")) {
-                response = "Как я работаю:\n" +
-                        "Удаляю все гласные буквы (а, е, ё, и, о, у, ы, э, ю, я).\n\n" +
-                        "Пример:\n" +
-                        "Программирование -> Пргрммвн\n" +
-                        "Привет мир -> Првт мр\n\n" +
-                        "Доступные команды:\n" +
+                response = "📖 *Как я работаю:*\n" +
+                        "Удаляю все гласные буквы (а, е, ё, и, о, у, ы, э, ю, я)\n\n" +
+                        "*Пример:*\n" +
+                        "`Программирование` → `Пргрммвн`\n" +
+                        "`Привет мир` → `Првт мр`\n\n" +
+                        "*Доступные команды:*\n" +
                         "/start - приветствие\n" +
                         "/help - эта справка\n" +
                         "/about - информация о боте";
             }
             else if (messageText.equals("/about")) {
-                response = "Телеграм Бот\n" +
+                response = "🤖 *Телеграм Бот*\n" +
                         "Лабораторная работа №5\n" +
                         "Задание №5: Удалитель гласных\n" +
                         "Разработан с использованием Telegram Bot API";
             }
             else {
                 String processed = TextProcessor.removeVowels(messageText);
-                response = "Без гласных:\n" + processed;
+                response = "✂️ *Без гласных:*\n`" + processed + "`";
             }
 
             SendMessage message = new SendMessage();
             message.setChatId(String.valueOf(chatId));
             message.setText(response);
+            message.setParseMode("Markdown");
 
             try {
                 execute(message);
